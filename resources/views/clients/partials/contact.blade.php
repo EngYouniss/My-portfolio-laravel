@@ -91,12 +91,12 @@
                         </div>
                     @endif
 
-                    <form action="{{ route('client.message') }}" method="POST" novalidate class="space-y-5">
+                    <form action="{{ route('client.message') }}" method="POST" novalidate class="space-y-5" id="portfolio-contact-form">
                         @csrf
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="contact-username" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-2">
+                            <div class="group">
+                                <label for="contact-username" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 group-focus-within:text-blue-400 transition-colors mb-2">
                                     Your Name
                                 </label>
                                 <input
@@ -107,14 +107,14 @@
                                     placeholder="Full name"
                                     autocomplete="name"
                                     required
-                                    class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('username') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                                    class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('username') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 hover:border-white/20 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
                                 @error('username')
                                     <p role="alert" class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
 
-                            <div>
-                                <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-2">
+                            <div class="group">
+                                <label for="contact-email" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 group-focus-within:text-blue-400 transition-colors mb-2">
                                     Email Address
                                 </label>
                                 <input
@@ -125,24 +125,27 @@
                                     placeholder="you@company.com"
                                     autocomplete="email"
                                     required
-                                    class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('email') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
+                                    class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('email') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 hover:border-white/20 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition">
                                 @error('email')
                                     <p role="alert" class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>
 
-                        <div>
-                            <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 mb-2">
-                                Message
-                            </label>
+                        <div class="group">
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="contact-message" class="block font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400 group-focus-within:text-blue-400 transition-colors">
+                                    Message
+                                </label>
+                                <span id="message-char-count" class="font-mono text-[10px] text-zinc-600">0 chars</span>
+                            </div>
                             <textarea
                                 id="contact-message"
                                 name="message"
                                 rows="5"
                                 placeholder="Share project scope, technical requirements, or role details..."
                                 required
-                                class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('message') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition resize-y">{{ old('message') }}</textarea>
+                                class="w-full px-4 py-3 rounded-lg bg-zinc-950 border {{ $errors->has('message') ? 'border-red-500/70' : 'border-white/10' }} text-sm text-white placeholder:text-zinc-600 hover:border-white/20 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition resize-y">{{ old('message') }}</textarea>
                             @error('message')
                                 <p role="alert" class="mt-1.5 text-xs text-red-400">{{ $message }}</p>
                             @enderror
@@ -154,9 +157,10 @@
                             </p>
                             <button
                                 type="submit"
+                                id="contact-submit-btn"
                                 data-magnetic
-                                class="kinetic-btn inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-zinc-950 text-sm font-semibold hover:bg-blue-500 hover:text-white transition-colors">
-                                <span>Send Message</span>
+                                class="kinetic-btn inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-zinc-950 text-sm font-semibold hover:bg-blue-500 hover:text-white transition-colors disabled:opacity-60">
+                                <span data-submit-label>Send Message</span>
                                 <span class="arrow-track" aria-hidden="true">
                                     <svg class="arrow-primary w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>
                                     <svg class="arrow-secondary w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7" /><polyline points="7 7 17 7 17 17" /></svg>

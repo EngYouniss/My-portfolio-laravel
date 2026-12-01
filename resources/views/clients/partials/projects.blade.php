@@ -84,7 +84,7 @@
                                     @if (count($project['technologies']) > 0)
                                         <div class="space-y-2.5">
                                             @foreach ($project['technologies'] as $tIdx => $tech)
-                                                <div class="flex items-center justify-between gap-4 px-3.5 py-2.5 rounded-lg bg-zinc-900/90 border border-white/[0.06] font-mono text-xs text-zinc-200">
+                                                <div class="flex items-center justify-between gap-4 px-3.5 py-2.5 rounded-lg bg-zinc-900/90 border border-white/[0.07] hover:border-blue-500/40 hover:translate-x-1 transition-all duration-200 font-mono text-xs text-zinc-200">
                                                     <span class="inline-flex items-center gap-2.5">
                                                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500" aria-hidden="true"></span>
                                                         <span>{{ $tech }}</span>

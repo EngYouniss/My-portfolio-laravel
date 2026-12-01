@@ -335,7 +335,31 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ======================================================================
-       9. Scroll to Contact on Server Validation / Flash Feedback
+       9. Contact Form Live Character Counter & Tactile Submit State
+       ====================================================================== */
+    const msgTextarea = document.getElementById('contact-message');
+    const msgCounter = document.getElementById('message-char-count');
+    if (msgTextarea && msgCounter) {
+        const updateCount = () => {
+            const len = msgTextarea.value.length;
+            msgCounter.textContent = `${len} ${len === 1 ? 'char' : 'chars'}`;
+        };
+        msgTextarea.addEventListener('input', updateCount);
+        updateCount();
+    }
+
+    const contactForm = document.getElementById('portfolio-contact-form');
+    const contactSubmitBtn = document.getElementById('contact-submit-btn');
+    if (contactForm && contactSubmitBtn) {
+        contactForm.addEventListener('submit', () => {
+            const label = contactSubmitBtn.querySelector('[data-submit-label]');
+            if (label) label.textContent = 'Sending...';
+            contactSubmitBtn.disabled = true;
+        });
+    }
+
+    /* ======================================================================
+       10. Scroll to Contact on Server Validation / Flash Feedback
        ====================================================================== */
     const contactSection = document.getElementById('contact');
     if (contactSection && contactSection.dataset.hasFeedback === 'true') {

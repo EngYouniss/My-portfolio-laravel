@@ -5,7 +5,7 @@
 @layer base {
     html {
         scroll-behavior: smooth;
-        scroll-padding-top: 6rem;
+        scroll-padding-top: 5.5rem;
         background-color: #09090B;
         color: #FAFAFA;
     }
@@ -20,35 +20,77 @@
     }
 
     ::selection {
-        background-color: rgba(59, 130, 246, 0.28);
+        background-color: rgba(59, 130, 246, 0.3);
         color: #FFFFFF;
     }
 }
 
 /* ==========================================================================
-   Precision Architectural Patterns & Interactive Surfaces
+   Precision Architectural Patterns, Atmosphere & Interactive Surfaces
    ========================================================================== */
 
 .bg-architectural-grid {
     background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 48px 48px;
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    background-size: 56px 56px;
 }
 
 .bg-architectural-grid-light {
     background-image:
-        linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
-    background-size: 48px 48px;
+        linear-gradient(to right, rgba(9, 9, 11, 0.038) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.038) 1px, transparent 1px);
+    background-size: 56px 56px;
 }
 
 .bg-dot-matrix {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
     background-size: 20px 20px;
 }
 
-/* Subtle Pointer-Tracked Spotlight (21st.dev / Hover.dev Craft) */
+/* Ultra-subtle controlled architectural lighting bloom (zero rainbow/neon) */
+.hero-atmosphere {
+    background:
+        radial-gradient(ellipse 68% 48% at 50% -12%, rgba(59, 130, 246, 0.14), transparent 72%),
+        radial-gradient(ellipse 40% 30% at 88% 85%, rgba(59, 130, 246, 0.07), transparent 70%);
+}
+
+/* Architectural Grid Intersection Registration Marks (+) */
+.grid-crosshair {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.grid-crosshair::before,
+.grid-crosshair::after {
+    content: '';
+    position: absolute;
+    background-color: rgba(255, 255, 255, 0.28);
+}
+
+.grid-crosshair::before {
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.grid-crosshair::after {
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+.grid-crosshair--light::before,
+.grid-crosshair--light::after {
+    background-color: rgba(9, 9, 11, 0.24);
+}
+
+/* Subtle Pointer-Tracked Spotlight */
 .spotlight-surface {
     position: relative;
     overflow: hidden;
@@ -60,11 +102,11 @@
     inset: 0;
     background: radial-gradient(
         420px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(59, 130, 246, 0.11),
+        rgba(59, 130, 246, 0.10),
         transparent 68%
     );
     opacity: 0;
-    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 1;
 }
@@ -84,11 +126,11 @@
     inset: 0;
     background: radial-gradient(
         380px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(29, 78, 216, 0.065),
+        rgba(29, 78, 216, 0.055),
         transparent 68%
     );
     opacity: 0;
-    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 1;
 }
@@ -108,7 +150,7 @@
     will-change: transform, opacity;
 }
 
-/* Kinetic Button Arrow Swap */
+/* Kinetic Button Diagonal Arrow Swap */
 .kinetic-btn {
     position: relative;
     overflow: hidden;
@@ -117,8 +159,8 @@
 .kinetic-btn .arrow-track {
     position: relative;
     display: inline-flex;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     overflow: hidden;
 }
 
@@ -154,7 +196,7 @@
 .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee-scroll 32s linear infinite;
+    animation: marquee-scroll 34s linear infinite;
 }
 
 .marquee-wrap:hover .marquee-track {
@@ -168,8 +210,8 @@
     bottom: 4px;
     left: 0;
     border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     pointer-events: none;
     opacity: 0;
     will-change: transform, width, opacity;
@@ -187,15 +229,22 @@
     visibility: visible;
 }
 
-/* Portrait Studio Treatment on Dark Obsidian */
+/* Studio Portrait Integration on Dark Obsidian:
+   Soft platinum backdrop + multiply blend eliminates harsh pure-white cutout glare
+   while keeping skin tones natural and harmonizing with the dark architecture. */
+.portrait-studio-canvas {
+    background: radial-gradient(circle at 50% 35%, #E6E9F0 0%, #CFD5E0 100%);
+}
+
 .portrait-studio-img {
-    filter: contrast(1.04) saturate(0.85);
+    mix-blend-mode: multiply;
+    filter: contrast(1.03) saturate(0.92);
     transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
 }
 
 .portrait-studio-wrap:hover .portrait-studio-img {
     transform: scale(1.035);
-    filter: contrast(1.06) saturate(1.04);
+    filter: contrast(1.05) saturate(1.04);
 }
 
 /* Respect Reduced Motion */
