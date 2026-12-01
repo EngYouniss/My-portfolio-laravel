@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+        background-color: #09090B;
+        color: #FAFAFA;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background-color: #09090B;
+        color: #FAFAFA;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: rgba(59, 130, 246, 0.28);
+        color: #FFFFFF;
+    }
+}
+
+/* ==========================================================================
+   Precision Architectural Patterns & Interactive Surfaces
+   ========================================================================== */
+
+.bg-architectural-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.bg-architectural-grid-light {
+    background-image:
+        linear-gradient(to right, rgba(9, 9, 11, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.bg-dot-matrix {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Subtle Pointer-Tracked Spotlight (21st.dev / Hover.dev Craft) */
+.spotlight-surface {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(59, 130, 246, 0.11),
+        transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spotlight-surface:hover::before {
+    opacity: 1;
+}
+
+.spotlight-surface-light {
+    position: relative;
+    overflow: hidden;
+}
+
+.spotlight-surface-light::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        380px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(29, 78, 216, 0.065),
+        transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spotlight-surface-light:hover::before {
+    opacity: 1;
+}
+
+/* Masked Headline Line Clip for GSAP Split Entrance */
+.hero-line-clip {
+    overflow: hidden;
+    display: block;
+}
+
+.hero-line-inner {
+    display: block;
+    will-change: transform, opacity;
+}
+
+/* Kinetic Button Arrow Swap */
+.kinetic-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.kinetic-btn .arrow-track {
+    position: relative;
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    overflow: hidden;
+}
+
+.kinetic-btn .arrow-primary,
+.kinetic-btn .arrow-secondary {
+    position: absolute;
+    inset: 0;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kinetic-btn .arrow-secondary {
+    transform: translate(-120%, 120%);
+}
+
+.kinetic-btn:hover .arrow-primary {
+    transform: translate(120%, -120%);
+}
+
+.kinetic-btn:hover .arrow-secondary {
+    transform: translate(0, 0);
+}
+
+/* Horizontal Tech Marquee (Paused on Hover & Reduced Motion) */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 32s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Animated Floating Nav Active Indicator */
+.nav-pill-indicator {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.11);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform, width, opacity;
+}
+
+/* Mobile Menu Drawer */
+.mobile-menu-panel {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms;
+    visibility: hidden;
+}
+
+.mobile-menu-panel.is-open {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+}
+
+/* Portrait Studio Treatment on Dark Obsidian */
+.portrait-studio-img {
+    filter: contrast(1.04) saturate(0.85);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+
+.portrait-studio-wrap:hover .portrait-studio-img {
+    transform: scale(1.035);
+    filter: contrast(1.06) saturate(1.04);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .marquee-track {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
