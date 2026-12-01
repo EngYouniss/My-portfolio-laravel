@@ -228,14 +228,14 @@
                             </div>
                             <div class="card-body text-center">
                                 <div class="position-relative d-inline-block">
-                                    <img src="{{ $personalInfo->image }}" alt="Profile Image" id="admin-profile-image"
+                                    <img src="{{ $personalInfo?->image ?? asset('clients/imgs/يونس.jpg') }}" alt="Profile Image" id="admin-profile-image"
                                         class="rounded-circle mb-3 border border-2 shadow"
                                         style="width: 150px; height: 150px; object-fit: cover;">
                                 </div>
 
                                 <div class="mb-2">
 
-                                    <strong>{{ $personalInfo->name }}</strong>
+                                    <strong>{{ $personalInfo?->name ?? 'Admin' }}</strong>
                                 </div>
                             </div>
 
@@ -250,20 +250,20 @@
                                     <div class="mb-3">
                                         <label class="form-label"><i
                                                 class="fab fa-twitter me-2 text-info"></i>Twitter</label>
-                                        <input type="text" class="form-control" value="{{ $personalInfo->x_url }}"
+                                        <input type="text" class="form-control" value="{{ $personalInfo?->x_url }}"
                                             name="x">
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label"><i
                                                 class="fab fa-linkedin me-2 text-primary"></i>LinkedIn</label>
-                                        <input type="text" class="form-control" value="{{ $personalInfo->linkedin }}"
+                                        <input type="text" class="form-control" value="{{ $personalInfo?->linkedin }}"
                                             name="linkedin">
                                     </div>
                                     <div class="mb-3">
                                         <label class="form-label"><i
                                                 class="fab fa-github me-2 text-dark"></i>GitHub</label>
                                         <input type="text" class="form-control"
-                                            value="{{ $personalInfo->github_url }}" name="github">
+                                            value="{{ $personalInfo?->github_url }}" name="github">
                                     </div>
 <br><br>
                                     <button class="btn btn-primary w-100">Save Changes</button>

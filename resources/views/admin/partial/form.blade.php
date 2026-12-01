@@ -3,7 +3,7 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Full Name</label>
         <input type="text" class="form-control" name="fullName"
-               value="{{ $personalInfo->name }}">
+               value="{{ $personalInfo?->name }}">
         @error('fullName')
             <span class="text-danger">{{ $message }}</span>
         @enderror
@@ -11,7 +11,7 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Job Title</label>
         <input type="text" class="form-control" name="jobTitle"
-               value="{{ $personalInfo->job_title }}">
+               value="{{ $personalInfo?->job_title }}">
     </div>
 </div>
 
@@ -19,12 +19,12 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Email</label>
         <input type="email" class="form-control" name="email"
-               value="{{ $personalInfo->email }}">
+               value="{{ $personalInfo?->email }}">
     </div>
     <div class="col-md-6 mb-3">
         <label class="form-label">Phone Number</label>
         <input type="tel" class="form-control" name="phoneNumber"
-               value="{{ $personalInfo->phone_number }}">
+               value="{{ $personalInfo?->phone_number }}">
     </div>
 </div>
 
@@ -32,12 +32,12 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Address</label>
         <input type="text" class="form-control" name="address"
-               value="{{ $personalInfo->address }}">
+               value="{{ $personalInfo?->address }}">
     </div>
     <div class="col-md-6 mb-3">
         <label class="form-label">City</label>
         @php
-            $selectedCity = old('city');
+            $selectedCity = old('city', $personalInfo?->city);
             $yemenGovernorates = [
                 "Abyan", "Aden", "Al Bayda", "Al Dhale'e", "Al Hudaydah", "Al Jawf", "Al Mahrah",
                 "Al Mahwit", "Amanat Al Asimah", "Amran", "Dhamar", "Hadhramaut", "Hajjah", "Ibb",
@@ -59,7 +59,7 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Country</label>
         @php
-            $selectedCountry = $personalInfo->country;
+            $selectedCountry = $personalInfo?->country ?? 'Yemen';
         @endphp
         <select name="country" class="form-select">
             <option value="Yemen" {{ $selectedCountry == "Yemen" ? 'selected' : '' }}>Yemen</option>
@@ -70,19 +70,19 @@
     <div class="col-md-6 mb-3">
         <label class="form-label">Age</label>
         <input type="number" class="form-control" name="age"
-               value="{{ $personalInfo->age }}">
+               value="{{ $personalInfo?->age }}">
     </div>
 </div>
 
 <div class="mb-3">
     <label class="form-label">Birth Date</label>
     <input type="date" class="form-control" name="birthDate"
-           value="{{ $personalInfo->birthdate }}">
+           value="{{ $personalInfo?->birthdate }}">
 </div>
 
 <div class="mb-3">
     <label class="form-label">About Me</label>
-    <textarea class="form-control" rows="5" name="aboutMe">{{ $personalInfo->about_me }}</textarea>
+    <textarea class="form-control" rows="5" name="aboutMe">{{ $personalInfo?->about_me }}</textarea>
 </div>
 
 <div class="row">
@@ -98,7 +98,7 @@
         <div class="input-group">
             <input type="file" class="form-control" name="cv" accept=".pdf,.doc,.docx">
         </div>
-        @if(isset($personalInfo) && $personalInfo->cv)
+        @if(isset($personalInfo) && $personalInfo?->cv)
             <small>Current file: <a href="{{ $personalInfo->cv }}" target="_blank">View</a></small>
         @endif
     </div>

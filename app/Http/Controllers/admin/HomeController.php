@@ -87,12 +87,8 @@ if ($request->hasFile('image')) {
 
    public function update(Request $request)
 {
-    // جلب أول سجل من الجدول
-    $personalInfo = PersonalInformation::latest()->first();
-
-    if (!$personalInfo) {
-        return back()->with('error', 'No record found to update.');
-    }
+    // جلب أول سجل من الجدول أو إنشاء سجل جديد
+    $personalInfo = PersonalInformation::latest()->first() ?? new PersonalInformation();
 
     // التحقق من صحة البيانات المدخلة
     $validated = $request->validate([

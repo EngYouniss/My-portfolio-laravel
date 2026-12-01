@@ -27,16 +27,16 @@
     <!-- القائمة الجانبية -->
     <div class="sidebar">
         <div class="profile">
-            <img src="{{ $personalInfo->image }}" alt="Profile Picture">
-            <h2 style="color: white; font-weight: bold;">Younis Tallan</h2>
+            <img src="{{ $personalInfo?->image ?? asset('clients/imgs/يونس.jpg') }}" alt="Profile Picture">
+            <h2 style="color: white; font-weight: bold;">{{ $personalInfo?->name ?? 'Younis Tallan' }}</h2>
             <div class="social-icons">
                 <a href="https://www.facebook.com/younistallan" target="_blank" rel="noopener">
                     <i class="fab fa-facebook"></i>
                 </a>
-                <a href="https://www.linkedin.com/in/younis-m-tallan" target="_blank" rel="noopener">
+                <a href="{{ $personalInfo?->linkedin ?? 'https://www.linkedin.com/in/younis-m-tallan' }}" target="_blank" rel="noopener">
                     <i class="fab fa-linkedin"></i>
                 </a>
-                <a href="https://github.com/EngYouniss" target="_blank" rel="noopener">
+                <a href="{{ $personalInfo?->github_url ?? 'https://github.com/EngYouniss' }}" target="_blank" rel="noopener">
                     <i class="fab fa-github"></i>
                 </a>
 
@@ -65,7 +65,7 @@
         </div>
 
         <div class="hero-image">
-            <img src="{{ $personalInfo->image }}" alt="Younis Tallan">
+            <img src="{{ $personalInfo?->image ?? asset('clients/imgs/يونس.jpg') }}" alt="{{ $personalInfo?->name ?? 'Younis Tallan' }}">
         </div>
     </section>
 
@@ -75,9 +75,9 @@
 
         <div class="container" id="about">
             <h1 class="skills-title">About</h1>
-            <p> {{ $personalInfo->about_me }} </p>
+            <p> {{ $personalInfo?->about_me ?? '' }} </p>
 
-            <h2>{{ $personalInfo->job_title }}</h2>
+            <h2>{{ $personalInfo?->job_title ?? '' }}</h2>
             <blockquote>
                 "Building efficient and scalable web applications is not just my profession—it's my passion. I believe
                 in continuous learning, writing clean code, and developing solutions that make a real impact."
@@ -88,38 +88,38 @@
                 <div>
                     <i class="fas fa-birthday-cake"></i>
                     <div>
-                        <strong>Birthday:</strong> {{ $personalInfo->birthdate }}
+                        <strong>Birthday:</strong> {{ $personalInfo?->birthdate ?? '' }}
                     </div>
                 </div>
                 <div>
                     <i class="fas fa-calendar-alt"></i>
                     <div>
-                        <strong>Age:</strong> {{ $personalInfo->age }}
+                        <strong>Age:</strong> {{ $personalInfo?->age ?? '' }}
                     </div>
                 </div>
 
                 <div>
                     <i class="fas fa-graduation-cap"></i>
                     <div>
-                        <strong>Degree:</strong> {{ $educationDesc->degree }} OF {{ $educationDesc->field }}
+                        <strong>Degree:</strong> {{ $educationDesc?->degree ?? '' }} OF {{ $educationDesc?->field ?? '' }}
                     </div>
                 </div>
                 <div>
                     <i class="fas fa-phone"></i>
                     <div>
-                        <strong>Phone:</strong>{{ $personalInfo->phone_number }}
+                        <strong>Phone:</strong>{{ $personalInfo?->phone_number ?? '' }}
                     </div>
                 </div>
                 <div>
                     <i class="fas fa-envelope"></i>
                     <div>
-                        <strong>Email:</strong> {{ $personalInfo->email }}
+                        <strong>Email:</strong> {{ $personalInfo?->email ?? '' }}
                     </div>
                 </div>
                 <div>
                     <i class="fas fa-map-marker-alt"></i>
                     <div>
-                        <strong>City:</strong> {{ $personalInfo->city }}, {{ $personalInfo->country }}
+                        <strong>City:</strong> {{ $personalInfo?->city ?? '' }}, {{ $personalInfo?->country ?? '' }}
                     </div>
                 </div>
                 <div>
@@ -129,7 +129,7 @@
                     </div>
                 </div>
 
-   @if ($personalInfo->cv)
+   @if ($personalInfo?->cv)
                     <a href="{{ route('download.cv') }}"
    style="
     display: inline-flex;
@@ -180,7 +180,7 @@ See My CV</a>
 
         <!-- قسم Education -->
         <h2 class="skills-title text-left" id="skills">Education</h2>
-        <p>{{ $educationDesc->description }}</p>
+        <p>{{ $educationDesc?->description ?? '' }}</p>
 
         @foreach ($educationInfo as $education)
             <section id="Education">
@@ -269,15 +269,15 @@ See My CV</a>
             <div class="contact-info">
                 <div class="info-box">
                     <i class="fas fa-map-marker-alt"></i>
-                    <p style="padding-top: 10px;">{{ $personalInfo->city }},{{ $personalInfo->country }} </p>
+                    <p style="padding-top: 10px;">{{ $personalInfo?->city ?? '' }}, {{ $personalInfo?->country ?? '' }} </p>
                 </div>
                 <div class="info-box">
                     <i class="fas fa-envelope"></i>
-                    <p>{{ $personalInfo->email }}</p>
+                    <p>{{ $personalInfo?->email ?? '' }}</p>
                 </div>
                 <div class="info-box">
                     <i class="fas fa-phone"></i>
-                    <p> {{ $personalInfo->phone_number }} </p>
+                    <p> {{ $personalInfo?->phone_number ?? '' }} </p>
                 </div>
             </div>
 
